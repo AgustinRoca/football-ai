@@ -15,7 +15,7 @@ PLAYER_ID = 2
 REFEREE_ID = 3
 STRIDE = 30
 
-field_model = YOLO("runs/pose/train0/weights/best.pt", task="pose")
+field_model = YOLO("runs/pose/field/weights/best.pt", task="pose")
 
 edge_annotator = sv.EdgeAnnotator(
     color=sv.Color.from_hex('#00BFFF'),

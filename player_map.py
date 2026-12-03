@@ -1,8 +1,9 @@
+import cv2
+from typing import Optional
 import os
 import supervision as sv
 from ultralytics import YOLO
 from tqdm import tqdm
-from sports.annotators.soccer import draw_pitch
 from sports.configs.soccer import SoccerPitchConfiguration
 from sports.common.view import ViewTransformer
 from sports.common.team import TeamClassifier
@@ -23,8 +24,6 @@ PLAYER_ID = 2
 REFEREE_ID = 3
 STRIDE = 30
 
-import cv2
-from typing import Optional
 
 def draw_pitch_voronoi_diagram_2(
     config: SoccerPitchConfiguration,
@@ -127,8 +126,8 @@ def resolve_goalkeepers_team_id(
 
     return np.array(goalkeepers_team_id)
 
-field_model = YOLO("runs/pose/train0/weights/best.pt", task="pose")
-players_model = YOLO("runs/detect/train/weights/best.pt", task="detect")
+field_model = YOLO("runs/pose/field/weights/best.pt", task="pose")
+players_model = YOLO("runs/detect/players/weights/best.pt", task="detect")
 
 
 frame_generator = sv.get_video_frames_generator(

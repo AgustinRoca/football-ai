@@ -1,1 +1,16 @@
-runs
+# Training outputs (weights, plots)
+runs/
+
+# Sample videos: download with ./download_videos.sh
+videos/
+
+# YOLO label caches, regenerated on every run
+*.cache
+
+# Pretrained base weights downloaded by Ultralytics
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+.venv/

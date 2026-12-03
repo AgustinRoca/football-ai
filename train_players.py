@@ -9,4 +9,6 @@ model.train(
     imgsz=1280,
     batch=16,
     device=0,
+    name="players",  # weights end up in runs/<task>/players/weights/best.pt
+    exist_ok=True,
 )

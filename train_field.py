@@ -10,4 +10,6 @@ model.train(
     batch=16,
     mosaic=0.0,
     device=0,
+    name="field",  # weights end up in runs/<task>/field/weights/best.pt
+    exist_ok=True,
 )

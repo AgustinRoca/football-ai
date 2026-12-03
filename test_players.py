@@ -20,7 +20,7 @@ SIGLIP_MODEL_PATH = 'google/siglip-base-patch16-224'
 
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 
-model = YOLO("runs/detect/train/weights/best.pt", task="detect")
+model = YOLO("runs/detect/players/weights/best.pt", task="detect")
 
 def resolve_goalkeepers_team_id(
     players: sv.Detections,

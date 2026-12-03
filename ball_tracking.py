@@ -1,6 +1,6 @@
 from collections import deque
 import supervision as sv
-from sports.annotators.soccer import draw_pitch, draw_points_on_pitch
+from sports.annotators.soccer import draw_pitch
 from sports.annotators.soccer import draw_paths_on_pitch
 
 from ultralytics import YOLO
@@ -45,8 +45,8 @@ def replace_outliers_based_on_distance(
 
     return cleaned_positions
 
-player_detection_model = YOLO("runs/detect/train/weights/best.pt", task="detect")
-field_detection_model = YOLO("runs/pose/train/weights/best.pt", task="pose")
+player_detection_model = YOLO("runs/detect/players/weights/best.pt", task="detect")
+field_detection_model = YOLO("runs/pose/field/weights/best.pt", task="pose")
 
 video_info = sv.VideoInfo.from_video_path(SOURCE_VIDEO_PATH)
 frame_generator = sv.get_video_frames_generator(SOURCE_VIDEO_PATH)
